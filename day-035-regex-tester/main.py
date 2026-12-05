@@ -29,7 +29,7 @@ def save_pattern(name: str, pattern: str):
     patterns = load_saved_patterns()
     patterns.append({"name": name, "pattern": pattern})
     Path(SAVED_FILE).write_text(json.dumps(patterns, indent=4), encoding="utf-8")
-    print(f"💾 Pola '{name}' berhasil disimpan ke {SAVED_FILE}!\n")
+    print(f" Pola '{name}' berhasil disimpan ke {SAVED_FILE}!\n")
 
 
 def get_target_text() -> str:
@@ -43,7 +43,7 @@ def get_target_text() -> str:
         filepath_str = input("Nama/path file (default: sample_text.txt): ").strip() or "sample_text.txt"
         filepath = Path(filepath_str)
         if not filepath.exists() or not filepath.is_file():
-            print(f"❌ Error: File '{filepath_str}' tidak ditemukan!\n")
+            print(f" Error: File '{filepath_str}' tidak ditemukan!\n")
             return ""
         return filepath.read_text(encoding="utf-8", errors="replace")
 
@@ -51,7 +51,7 @@ def get_target_text() -> str:
         text = input("Masukkan teks yang ingin diuji: ")
         return text
 
-    print("⚠️ Pilihan tidak valid!\n")
+    print(" Pilihan tidak valid!\n")
     return ""
 
 
@@ -73,7 +73,7 @@ def run_regex_match():
 
     pattern_str = input("\nMasukkan pola Regex: ").strip()
     if not pattern_str:
-        print("⚠️ Pola regex tidak boleh kosong!\n")
+        print(" Pola regex tidak boleh kosong!\n")
         return
 
     flag_str = input("Flags opsional ('i' = ignore case, 'm' = multiline, Enter untuk none): ").strip()
@@ -82,7 +82,7 @@ def run_regex_match():
     try:
         compiled = re.compile(pattern_str, flags)
     except re.error as e:
-        print(f"\n❌ Sintaks Regex Tidak Valid: {e}\n")
+        print(f"\n Sintaks Regex Tidak Valid: {e}\n")
         return
 
     matches = list(compiled.finditer(text))
@@ -125,11 +125,11 @@ def run_regex_replace():
     try:
         result_text, sub_count = re.subn(pattern_str, replacement, text)
     except re.error as e:
-        print(f"\n❌ Error pada pola atau replacement: {e}\n")
+        print(f"\n Error pada pola atau replacement: {e}\n")
         return
 
     print("\n=====================================================================")
-    print(f" 🔄 HASIL SIMULASI REPLACE ({sub_count} bagian diganti) ")
+    print(f"  HASIL SIMULASI REPLACE ({sub_count} bagian diganti) ")
     print("=====================================================================")
     print(result_text)
     print("=====================================================================\n")
@@ -138,15 +138,15 @@ def run_regex_replace():
 def show_pattern_library():
     """Menampilkan daftar pola preset dan pola kustom tersimpan."""
     print("\n=====================================================================")
-    print(" 📚 PUSTAKA POLA REGEX SIAP PAKAI ")
+    print("  PUSTAKA POLA REGEX SIAP PAKAI ")
     print("=====================================================================")
-    print(" 📌 Preset Bawaan:")
+    print("  Preset Bawaan:")
     for idx, (name, pat) in enumerate(PRESET_PATTERNS, 1):
         print(f"   [{idx}] {name:<22} : {pat}")
 
     saved = load_saved_patterns()
     if saved:
-        print("\n 💾 Pola Tersimpan (saved_patterns.json):")
+        print("\n Pola Tersimpan (saved_patterns.json):")
         for idx, item in enumerate(saved, 1):
             print(f"   [{idx}] {item['name']:<22} : {item['pattern']}")
 
@@ -156,7 +156,7 @@ def show_pattern_library():
 def main():
     while True:
         print("=================================================")
-        print(" 🧪 REGEX PLAYGROUND & TESTER CLI (Day 035) ")
+        print("  REGEX PLAYGROUND & TESTER CLI (Day 035) ")
         print("=================================================")
         print(" [1] Uji Pencocokan Pola Regex (Match & Groups)")
         print(" [2] Simulasi Find & Replace (re.sub)")
@@ -172,10 +172,10 @@ def main():
         elif choice == "3":
             show_pattern_library()
         elif choice == "4":
-            print("👋 Sampai jumpa di Day 036!")
+            print("Berhasil keluar")
             break
         else:
-            print("⚠️ Pilihan tidak valid!\n")
+            print(" Pilihan tidak valid!\n")
 
 
 if __name__ == "__main__":
