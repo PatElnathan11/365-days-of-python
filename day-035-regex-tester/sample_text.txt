@@ -1,0 +1,7 @@
+Kontak Tim Engineering:
+- Budi Santoso | Email: budi.santoso@company.co.id | Telp: +6281234567890 | IP: 192.168.1.10
+- Siti Rahma   | Email: siti_rahma99@gmail.com     | Telp: 085712345678   | IP: 10.0.0.42
+- Andi Wijaya  | Email: andi@dev-ops.io            | Telp: +6289911223344 | IP: 172.16.254.1
+
+Jadwal Rilis Server: 2026-12-05 dan 2026-12-20.
+Website Dokumentasi: https://docs.python.org/3/library/re.html
