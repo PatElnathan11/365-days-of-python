@@ -54,7 +54,7 @@ def strip_code_fences(text: str) -> str:
 
 
 def call_gemini(api_key: str, model: str, system_prompt: str, user_prompt: str) -> str:
-    url = f"[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/){model}:generateContent"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     body = {
         "systemInstruction": {"parts": [{"text": system_prompt}]},
         "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
