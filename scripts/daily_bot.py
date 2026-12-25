@@ -54,7 +54,7 @@ def strip_code_fences(text: str) -> str:
 
 
 def call_gemini(api_key: str, model: str, system_prompt: str, user_prompt: str) -> str:
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    url = f"[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/){model}:generateContent"
     body = {
         "systemInstruction": {"parts": [{"text": system_prompt}]},
         "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
@@ -73,13 +73,13 @@ def call_gemini(api_key: str, model: str, system_prompt: str, user_prompt: str) 
         method="POST",
     )
     try:
-        with urllib.request.urlopen(request, timeout=60) as response:
+        with urllib.request.urlopen(request, timeout=180) as response:
             raw_data = json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")
         raise RuntimeError(f"Gemini API HTTP {exc.code}: {detail}") from exc
-    except urllib.error.URLError as exc:
-        raise RuntimeError(f"Network error calling Gemini API: {exc.reason}") from exc
+    except (urllib.error.URLError, TimeoutError) as exc:
+        raise RuntimeError(f"Network or timeout error calling Gemini API: {exc}") from exc
 
     candidates = raw_data.get("candidates") or []
     if not candidates:
@@ -153,7 +153,6 @@ def update_root_readme(readme_path: Path, day_num: int, folder: str, payload: di
     if TRACKER_MARKER not in content:
         updated = f"{content.rstrip()}\n{row}\n{TRACKER_MARKER}\n"
     else:
-        # Insert the new row right before the single marker, keeping exactly one marker
         updated = content.replace(TRACKER_MARKER, f"{row}\n{TRACKER_MARKER}", 1)
 
     readme_path.write_text(updated, encoding="utf-8")
@@ -209,7 +208,12 @@ def main() -> int:
             prompt += f"\n\nYour previous attempt failed validation. Fix all of these issues:\n{issues}"
 
         print(f"[{folder}] Attempt {attempt}/{MAX_ATTEMPTS} for '{topic['title']}'...")
-        raw_text = call_gemini(api_key, model, system_prompt, prompt)
+        try:
+            raw_text = call_gemini(api_key, model, system_prompt, prompt)
+        except RuntimeError as exc:
+            print(f"API call failed: {exc}", file=sys.stderr)
+            continue
+
         payload, errors = validate_payload(raw_text)
         if payload is not None:
             valid_payload = payload
