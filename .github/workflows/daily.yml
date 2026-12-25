@@ -1,0 +1,53 @@
+name: Daily Python Utility
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-python
+  cancel-in-progress: false
+
+jobs:
+  generate-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4 # Cek tag mayor terbaru di [github.com/actions/checkout](https://github.com/actions/checkout) jika ada warning
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Setup Python
+        uses: actions/setup-python@v5 # Cek tag mayor terbaru di [github.com/actions/setup-python](https://github.com/actions/setup-python) jika ada warning
+        with:
+          python-version: "3.12"
+
+      - name: Generate and validate utility
+        id: generate
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: python scripts/daily_bot.py
+
+      - name: Commit and push to main
+        env:
+          FOLDER: ${{ steps.generate.outputs.folder }}
+          SLUG: ${{ steps.generate.outputs.slug }}
+        run: |
+          if [ -z "$FOLDER" ]; then
+            echo "No new utility generated. Skipping commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add "$FOLDER" scripts/roadmap.json README.md
+          git commit -m "feat(${FOLDER}): add ${SLUG}"
+          git pull --rebase origin main
+          git push origin main

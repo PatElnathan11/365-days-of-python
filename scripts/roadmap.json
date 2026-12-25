@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "title": "Log Level Summary Counter",
+    "category": "cli-utility",
+    "description": "Parse a text log file and count DEBUG, INFO, WARNING, ERROR, and CRITICAL occurrences with optional keyword filtering and JSON output.",
+    "status": "done"
+  },
+  {
+    "id": 2,
+    "title": "Duplicate File Finder",
+    "category": "file-tools",
+    "description": "Scan a directory recursively to detect duplicate files by grouping file sizes first and then comparing SHA-256 hashes.",
+    "status": "done"
+  },
+  {
+    "id": 3,
+    "title": "CSV Column Profiler",
+    "category": "data-tools",
+    "description": "Inspect a CSV file and report row count, missing value counts, unique counts, and min/max/average statistics for numeric columns.",
+    "status": "pending"
+  },
+  {
+    "id": 4,
+    "title": "JSON Key Diff Checker",
+    "category": "data-tools",
+    "description": "Compare two JSON files recursively and display added, removed, and modified dot-path keys in plain text or JSON format.",
+    "status": "pending"
+  },
+  {
+    "id": 5,
+    "title": "Text Readability and Word Stats",
+    "category": "text-tools",
+    "description": "Analyze a text or markdown file to report word count, sentence count, estimated reading time, and top non-stopword frequencies.",
+    "status": "pending"
+  },
+  {
+    "id": 6,
+    "title": "Password Entropy Checker",
+    "category": "security",
+    "description": "Estimate password entropy in bits, character class coverage, and common weak patterns via CLI flag or stdin without logging raw secrets.",
+    "status": "done"
+  },
+  {
+    "id": 7,
+    "title": "Bulk Filename Normalizer",
+    "category": "file-tools",
+    "description": "Normalize messy filenames in a folder to snake_case or kebab-case with dry-run enabled by default and an explicit --apply flag.",
+    "status": "pending"
+  },
+  {
+    "id": 8,
+    "title": "Markdown Link Auditor",
+    "category": "text-tools",
+    "description": "Scan markdown files in a folder to find empty links and broken local relative file references.",
+    "status": "pending"
+  },
+  {
+    "id": 9,
+    "title": "Directory Tree Exporter",
+    "category": "file-tools",
+    "description": "Print a clean ASCII directory tree with max-depth limiting, optional file sizes, and ignore patterns such as .git and node_modules.",
+    "status": "pending"
+  },
+  {
+    "id": 10,
+    "title": "Cron Schedule Previewer",
+    "category": "automation",
+    "description": "Validate a 5-field cron expression and compute the next N matching run timestamps using Python datetime only.",
+    "status": "done"
+  },
+  {
+    "id": 11,
+    "title": "Env File Schema Checker",
+    "category": "dev-tools",
+    "description": "Compare a .env file against a .env.example template and report missing or undocumented keys without printing any secret values.",
+    "status": "pending"
+  },
+  {
+    "id": 12,
+    "title": "CSV to JSONL Converter",
+    "category": "data-tools",
+    "description": "Stream-convert CSV files into newline-delimited JSONL with custom delimiter support and optional column selection.",
+    "status": "pending"
+  },
+  {
+    "id": 13,
+    "title": "Folder Extension Size Report",
+    "category": "file-tools",
+    "description": "Walk a directory tree and summarize file counts and total disk usage per extension sorted from largest to smallest.",
+    "status": "pending"
+  },
+  {
+    "id": 14,
+    "title": "Regex Batch Tester",
+    "category": "text-tools",
+    "description": "Test a regular expression against lines in a file, printing matched lines, line numbers, capture groups, and total match counts.",
+    "status": "done"
+  },
+  {
+    "id": 15,
+    "title": "HTTP Access Log Analyzer",
+    "category": "cli-utility",
+    "description": "Parse standard combined HTTP access logs to report status code counts, top requested paths, and top client IPs.",
+    "status": "done"
+  },
+  {
+    "id": 16,
+    "title": "SQLite Schema Inspector",
+    "category": "data-tools",
+    "description": "Inspect a local SQLite database using sqlite3 to print tables, columns, indexes, and row counts in aligned ASCII columns.",
+    "status": "pending"
+  },
+  {
+    "id": 17,
+    "title": "Config Format Validator",
+    "category": "dev-tools",
+    "description": "Validate INI, JSON, or TOML configuration files (using tomllib) and optionally export parsed INI sections to JSON.",
+    "status": "pending"
+  },
+  {
+    "id": 18,
+    "title": "Safe Archive Inspector",
+    "category": "file-tools",
+    "description": "List files inside zip or tar archives, flag path-traversal entries containing '..' or absolute paths, and show compression ratios.",
+    "status": "pending"
+  },
+  {
+    "id": 19,
+    "title": "Session Time CSV Reporter",
+    "category": "productivity",
+    "description": "Log focus sessions to a local CSV file and generate daily/weekly total duration summaries filtered by tag.",
+    "status": "pending"
+  },
+  {
+    "id": 20,
+    "title": "Unified Text Diff Tool",
+    "category": "dev-tools",
+    "description": "Compare two plain text files and output a clean ASCII unified diff with configurable context lines using difflib.",
+    "status": "pending"
+  }
+]
