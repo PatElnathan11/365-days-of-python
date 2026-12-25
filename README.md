@@ -41,4 +41,5 @@
 | 035 | [Regex Playground & Pattern Tester CLI](day-035-regex-tester/) | text-tools | Utilitas berbasis terminal untuk menguji pola Regular Expression (Regex), memeriksa hasil tangkapan  |
 | 036 | [Duplicate File Finder & Hash Deduplicator CLI](day-036-duplicate-finder/) | file-tools | Utilitas berbasis terminal untuk menemukan file duplikat berdasarkan isi file (bukan hanya nama) men |
 
+| 037 | [CSV Column Profiler](day-037-csv-column-profiler/) | data-tools | A standalone CLI utility that profiles CSV files and reports row counts, missing value counts, unique counts, and min/max/average statistics for numeric columns. |
 <!-- TRACKER_END -->

@@ -18,7 +18,8 @@
     "title": "CSV Column Profiler",
     "category": "data-tools",
     "description": "Inspect a CSV file and report row count, missing value counts, unique counts, and min/max/average statistics for numeric columns.",
-    "status": "pending"
+    "status": "done",
+    "folder": "day-037-csv-column-profiler"
   },
   {
     "id": 4,
