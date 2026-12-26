@@ -42,4 +42,5 @@
 | 036 | [Duplicate File Finder & Hash Deduplicator CLI](day-036-duplicate-finder/) | file-tools | Utilitas berbasis terminal untuk menemukan file duplikat berdasarkan isi file (bukan hanya nama) men |
 
 | 037 | [CSV Column Profiler](day-037-csv-column-profiler/) | data-tools | A standalone CLI utility that profiles CSV files and reports row counts, missing value counts, unique counts, and min/max/average statistics for numeric columns. |
+| 038 | [JSON Key Diff Checker](day-038-json-key-diff-checker/) | data-tools | Recursively compares two JSON files and reports added, removed, and modified dot-path keys in plain text or JSON format. |
 <!-- TRACKER_END -->

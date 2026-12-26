@@ -26,7 +26,8 @@
     "title": "JSON Key Diff Checker",
     "category": "data-tools",
     "description": "Compare two JSON files recursively and display added, removed, and modified dot-path keys in plain text or JSON format.",
-    "status": "pending"
+    "status": "done",
+    "folder": "day-038-json-key-diff-checker"
   },
   {
     "id": 5,
